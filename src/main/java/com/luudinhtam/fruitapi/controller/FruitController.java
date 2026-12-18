@@ -1,0 +1,66 @@
+package com.luudinhtam.fruitapi.controller;
+
+
+import com.luudinhtam.fruitapi.entity.Fruit;
+import com.luudinhtam.fruitapi.service.FruitService;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@RestController
+@CrossOrigin(origins = "*")
+@Tag(name = "Fruit APIs", description = "All endpoints to manipulate fruits ")
+@RequestMapping("/api/fruits")
+public class FruitController {
+
+    private FruitService fruitService;
+
+    @Autowired
+    public FruitController(FruitService fruitService) {
+        this.fruitService = fruitService;
+    }
+
+    //
+
+    @GetMapping
+    public ResponseEntity<List<Fruit>> getAllFruits() {
+        return ResponseEntity.ok(fruitService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Fruit> getOneFruit(@PathVariable Long id) {
+        return ResponseEntity.ok(fruitService.findById(id));
+    }
+
+    @GetMapping("/types")
+    public ResponseEntity<List<String>> getTypes() {
+
+        List<String> types = List.of("Trai cay tuoi",
+                "Che bien san",
+                "Trai cay say");
+
+        return  ResponseEntity.ok(types);
+    }
+
+    @PostMapping("/save")
+    public ResponseEntity<Fruit> saveFruit(@RequestBody Fruit fruit) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(fruitService.save(fruit));
+    }
+
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Fruit> updateById(@PathVariable Long id, @RequestBody Fruit fruit) {
+        return ResponseEntity.status(HttpStatus.OK).body(fruitService.updateById(id, fruit));
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable Long id) {
+        fruitService.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
+
+}
