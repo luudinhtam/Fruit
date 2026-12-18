@@ -29,6 +29,10 @@ public class FruitService {
         return fruitRepo.save(fruit);
     }
 
+    public List<Fruit> saveAll(List<Fruit> fruits) {
+        return fruitRepo.saveAll(fruits);
+    }
+
     public void deleteById(Long id) {
 
         if (!fruitRepo.existsById(id)) {
