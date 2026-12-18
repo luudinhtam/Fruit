@@ -4,12 +4,14 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "Fruit")
 @NoArgsConstructor
 @AllArgsConstructor
+@Data
 @Builder    // Programming Technique: Builder Pattern
             // Use dot . .build() create needed object
             // . is set function for a creating object

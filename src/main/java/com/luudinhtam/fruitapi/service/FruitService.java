@@ -1,0 +1,49 @@
+package com.luudinhtam.fruitapi.service;
+
+import com.luudinhtam.fruitapi.entity.Fruit;
+import com.luudinhtam.fruitapi.repository.FruitRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class FruitService {
+
+    private FruitRepo fruitRepo;
+
+    @Autowired
+    public FruitService(FruitRepo fruitRepo) {
+        this.fruitRepo = fruitRepo;
+    }
+
+    public List<Fruit> findAll() {
+        return fruitRepo.findAll();
+    }
+
+    public Fruit findById(Long id) {
+        return fruitRepo.findById(id).orElseThrow(() -> new RuntimeException("Fruit not found"));
+    }
+
+    public Fruit save(Fruit fruit) {
+        return fruitRepo.save(fruit);
+    }
+
+    public void deleteById(Long id) {
+
+        if (!fruitRepo.existsById(id)) {
+            throw new RuntimeException("Fruit not found");
+        }
+        fruitRepo.deleteById(id);
+    }
+
+    public Fruit updateById(Long id, Fruit fruit) {
+
+        if (!fruitRepo.existsById(id)) {
+            throw new RuntimeException("Fruit not found");
+        }
+        fruit.setId(id);
+        return fruitRepo.save(fruit);
+    }
+
+}
