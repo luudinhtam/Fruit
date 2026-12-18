@@ -34,4 +34,13 @@ public class Fruit {
     @Max(value = 5_000_000, message = "Price must be lower than 5.000.000")
     private double price;
 
+    @Column(columnDefinition = "nvarchar(30)")
+    @Pattern(
+            regexp = "(Trai cay tuoi|Che bien san|Trai cay say)",
+            message = "Type must be in type of Trai cay tuoi, Che bien san, Trai cay say")
+    @Builder.Default
+    private String type = "Trai cay tuoi";
+    // TODO: Use FK, ENUM
+
+
 }
