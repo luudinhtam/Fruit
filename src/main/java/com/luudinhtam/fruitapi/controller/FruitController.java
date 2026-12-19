@@ -4,6 +4,7 @@ package com.luudinhtam.fruitapi.controller;
 import com.luudinhtam.fruitapi.entity.Fruit;
 import com.luudinhtam.fruitapi.service.FruitService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,12 +49,12 @@ public class FruitController {
     }
 
     @PostMapping("/save")
-    public ResponseEntity<Fruit> saveFruit(@RequestBody Fruit fruit) {
+    public ResponseEntity<Fruit> saveFruit(@Valid @RequestBody Fruit fruit) {
         return ResponseEntity.status(HttpStatus.CREATED).body(fruitService.save(fruit));
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Fruit> updateById(@PathVariable Long id, @RequestBody Fruit fruit) {
+    public ResponseEntity<Fruit> updateById(@Valid @PathVariable Long id, @RequestBody Fruit fruit) {
         return ResponseEntity.status(HttpStatus.OK).body(fruitService.updateById(id, fruit));
     }
 
