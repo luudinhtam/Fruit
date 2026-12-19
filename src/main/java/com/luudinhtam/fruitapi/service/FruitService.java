@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -23,10 +24,12 @@ public class FruitService {
 //        this.fruitRepo = fruitRepo;
 //    }
 
-    public List<Fruit> findAll() {
+    @Transactional(readOnly = true)
+    public List<Fruit> getAll() {
         return fruitRepo.findAll();
     }
 
+    @Transactional(readOnly = true)
     public Page<Fruit> getPage(int pageNo, int pageSize) {
 
         Pageable pageable = PageRequest.of(pageNo, pageSize);
@@ -34,16 +37,20 @@ public class FruitService {
 
     }
 
+    @Transactional(readOnly = true)
     public List<String> getAllTypes() {
         return List.of("Trai cay tuoi",
                 "Che bien san",
                 "Trai cay say");
     }
 
+
+    @Transactional(readOnly = true)
     public Fruit findById(Long id) {
         return fruitRepo.findById(id).orElseThrow(() -> new RuntimeException("Fruit not found"));
     }
 
+    @Transactional(readOnly = false) 
     public Fruit save(Fruit fruit) {
 
         if (fruitRepo.existsFruitByNameIgnoreCase(fruit.getName())) {
@@ -53,11 +60,13 @@ public class FruitService {
         return fruitRepo.save(fruit);
     }
 
+    @Transactional
     public List<Fruit> saveAll(List<Fruit> fruits) {
 
         return fruitRepo.saveAll(fruits);
     }
 
+    @Transactional(readOnly = false)
     public void deleteById(Long id) {
 
         if (!fruitRepo.existsById(id)) {
@@ -66,6 +75,7 @@ public class FruitService {
         fruitRepo.deleteById(id);
     }
 
+    @Transactional
     public Fruit updateById(Long id, Fruit fruit) {
 
         if (!fruitRepo.existsById(id)) {

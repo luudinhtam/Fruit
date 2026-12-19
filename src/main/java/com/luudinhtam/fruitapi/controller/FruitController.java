@@ -33,7 +33,7 @@ public class FruitController {
 
     @GetMapping
     public ResponseEntity<List<Fruit>> getAllFruits() {
-        return ResponseEntity.ok(fruitService.findAll());
+        return ResponseEntity.ok(fruitService.getAll());
     }
 
     @GetMapping("/page")
