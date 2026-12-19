@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,6 +36,13 @@ public class FruitController {
         return ResponseEntity.ok(fruitService.findAll());
     }
 
+    @GetMapping("/page")
+    public ResponseEntity<Page<Fruit>> getPage(@RequestParam(defaultValue = "0") int page,
+                                               @RequestParam(defaultValue = "3") int size) {
+
+        return ResponseEntity.ok(fruitService.getPage(page, size));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Fruit> getOneFruit(@PathVariable Long id) {
         return ResponseEntity.ok(fruitService.findById(id));
@@ -43,11 +51,7 @@ public class FruitController {
     @GetMapping("/types")
     public ResponseEntity<List<String>> getTypes() {
 
-        List<String> types = List.of("Trai cay tuoi",
-                "Che bien san",
-                "Trai cay say");
-
-        return  ResponseEntity.ok(types);
+        return  ResponseEntity.ok(fruitService.getAllTypes());
     }
 
     @PostMapping("/save")

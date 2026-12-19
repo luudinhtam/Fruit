@@ -4,6 +4,9 @@ import com.luudinhtam.fruitapi.entity.Fruit;
 import com.luudinhtam.fruitapi.repository.FruitRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,6 +24,19 @@ public class FruitService {
 
     public List<Fruit> findAll() {
         return fruitRepo.findAll();
+    }
+
+    public Page<Fruit> getPage(int pageNo, int pageSize) {
+
+        Pageable pageable = PageRequest.of(pageNo, pageSize);
+        return fruitRepo.findAll(pageable);
+
+    }
+
+    public List<String> getAllTypes() {
+        return List.of("Trai cay tuoi",
+                "Che bien san",
+                "Trai cay say");
     }
 
     public Fruit findById(Long id) {
