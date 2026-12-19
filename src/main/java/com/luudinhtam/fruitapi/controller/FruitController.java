@@ -2,17 +2,15 @@ package com.luudinhtam.fruitapi.controller;
 
 
 import com.luudinhtam.fruitapi.entity.Fruit;
-import com.luudinhtam.fruitapi.service.FruitService;
+import com.luudinhtam.fruitapi.service.impl.FruitServiceImpl;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -22,7 +20,7 @@ import java.util.List;
 @RequiredArgsConstructor()
 public class FruitController {
 
-    private final FruitService fruitService;
+    private final FruitServiceImpl fruitService;
 
 //    @Autowired
 //    public FruitController(FruitService fruitService) {

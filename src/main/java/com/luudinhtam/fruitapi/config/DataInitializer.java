@@ -1,8 +1,7 @@
 package com.luudinhtam.fruitapi.config;
 
 import com.luudinhtam.fruitapi.entity.Fruit;
-import com.luudinhtam.fruitapi.repository.FruitRepo;
-import com.luudinhtam.fruitapi.service.FruitService;
+import com.luudinhtam.fruitapi.service.impl.FruitServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
@@ -12,10 +11,10 @@ import java.util.List;
 @Component
 public class DataInitializer implements CommandLineRunner {
 
-    private FruitService fruitService;
+    private FruitServiceImpl fruitService;
 
     @Autowired
-    public DataInitializer(FruitService fruitService) {
+    public DataInitializer(FruitServiceImpl fruitService) {
         this.fruitService = fruitService;
     }
 
