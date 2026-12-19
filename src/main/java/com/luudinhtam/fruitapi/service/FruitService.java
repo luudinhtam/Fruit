@@ -1,6 +1,7 @@
 package com.luudinhtam.fruitapi.service;
 
 import com.luudinhtam.fruitapi.entity.Fruit;
+import com.luudinhtam.fruitapi.exception.DuplicateResourceException;
 import com.luudinhtam.fruitapi.repository.FruitRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,10 +45,16 @@ public class FruitService {
     }
 
     public Fruit save(Fruit fruit) {
+
+        if (fruitRepo.existsFruitByNameIgnoreCase(fruit.getName())) {
+            throw new DuplicateResourceException("Fruit already exists");
+        }
+
         return fruitRepo.save(fruit);
     }
 
     public List<Fruit> saveAll(List<Fruit> fruits) {
+
         return fruitRepo.saveAll(fruits);
     }
 

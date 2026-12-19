@@ -1,5 +1,6 @@
 package com.luudinhtam.fruitapi.exception;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -23,6 +24,16 @@ public class GlobalExceptionHandler {
         // .getFieldErrors - get the list of fields which has errors
         // .forEach - loop for each error
         return ResponseEntity.badRequest().body(errors);
+    }
+
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ResponseEntity<Map<String, String>> handleDuplicate(DuplicateResourceException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT) // Status 409 - Conflict
+                .body(Map.of("error", ex.getMessage()));
+        //Map.of: Create quickly a map with 1 pair key-value
+        // ex.getMessage(): get this message    ||||
+        //                                      vvvv
+        // DuplicateResourceException("Fruit already exists");
     }
 
 }

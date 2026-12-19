@@ -5,6 +5,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface FruitRepo extends JpaRepository<Fruit, Long> {
 
-
+    public boolean existsFruitByNameIgnoreCase(String name);
 
 }
