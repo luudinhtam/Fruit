@@ -5,6 +5,7 @@ import com.luudinhtam.fruitapi.entity.Fruit;
 import com.luudinhtam.fruitapi.service.FruitService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,14 +18,15 @@ import java.util.List;
 @CrossOrigin(origins = "*")
 @Tag(name = "Fruit APIs", description = "All endpoints to manipulate fruits ")
 @RequestMapping("/api/fruits")
+@RequiredArgsConstructor()
 public class FruitController {
 
-    private FruitService fruitService;
+    private final FruitService fruitService;
 
-    @Autowired
-    public FruitController(FruitService fruitService) {
-        this.fruitService = fruitService;
-    }
+//    @Autowired
+//    public FruitController(FruitService fruitService) {
+//        this.fruitService = fruitService;
+//    }
 
     //
 

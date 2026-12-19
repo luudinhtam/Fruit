@@ -2,20 +2,22 @@ package com.luudinhtam.fruitapi.service;
 
 import com.luudinhtam.fruitapi.entity.Fruit;
 import com.luudinhtam.fruitapi.repository.FruitRepo;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class FruitService {
 
-    private FruitRepo fruitRepo;
+    private final FruitRepo fruitRepo;
 
-    @Autowired
-    public FruitService(FruitRepo fruitRepo) {
-        this.fruitRepo = fruitRepo;
-    }
+//    @Autowired
+//    public FruitService(FruitRepo fruitRepo) {
+//        this.fruitRepo = fruitRepo;
+//    }
 
     public List<Fruit> findAll() {
         return fruitRepo.findAll();
